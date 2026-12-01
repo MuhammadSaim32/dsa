@@ -21,22 +21,24 @@
 
 using namespace std;
 
-bool doSomeWork(int N, int k, int st)
-{
-    if (k == 0)
-    {
-        return st == N;
-    }
-
-    return doSomeWork(N, k - 1, st + 1) || doSomeWork(N, k - 1, st + 2);
-}
-
 void solve()
 {
     int N, K;
     cin >> N >> K;
-    bool ans = doSomeWork(N, K, 0);
-    cout << (ans ? "YES" : "NO") << endl;
+
+    if (K > N)
+    {
+        cout << "NO" << endl;
+        return;
+    }
+
+     if (N > K * 2)
+    {
+        cout << "NO" << endl;
+        return;
+    }
+
+    cout << "YES" << endl;
 }
 
 int main()
